@@ -56,7 +56,7 @@ a{color:inherit}
 <div class="tip" id="fxtip"></div>
 </section>
 
-<p>Gold: spot-based estimate. Dubai jewellery shops add making charges and a margin, so shop prices run higher. Currency rates are daily reference rates, not bank or remittance-centre rates, which differ slightly. <a href="https://www.exchangerate-api.com">Rates by ExchangeRate-API</a>.</p>
+<p>Gold: Dubai suggested retail rates from the Dubai Gold &amp; Jewellery Group, via Gulf News. Jewellers add making charges on top. AED to PHP: Al Ansari Exchange rate, via Masarif. <span id="note"></span> <a href="https://www.exchangerate-api.com">Rates by ExchangeRate-API</a> (backup source).</p>
 <script>
 const f=(n,d=2)=>n.toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});
 const $=id=>document.getElementById(id);
@@ -127,6 +127,8 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{
     const calc=()=>{$("out").textContent="₱ "+f((parseFloat($("amt").value)||0)*lf.php,2)};
     $("amt").oninput=calc;calc();
   }else $("fxc").textContent="First rate arrives with the next daily update.";
+  const GS={gulfnews:"Gulf News",emirae:"Emirae.pro",spot:"spot-price estimate (shop rate unavailable)"},PS={alansari:"Al Ansari","er-api":"ExchangeRate-API (Al Ansari unavailable)"};
+  $("note").textContent="Latest: gold from "+(GS[l.src]||"spot-based estimate")+(lf&&PS[lf.php_src]?", PHP from "+PS[lf.php_src]:"")+".";
 }).catch(()=>$("when").textContent="Couldn't load data.json");
 </script>
   <div style="text-align:center; margin:24px 0 32px;">
