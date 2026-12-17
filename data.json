@@ -652,5 +652,15 @@
   "src": "gulfnews",
   "php": 17.42,
   "php_src": "alansari"
+ },
+ {
+  "date": "2026-12-17",
+  "k24": 443.75,
+  "k22": 411.0,
+  "k21": 394.0,
+  "k18": 337.75,
+  "src": "gulfnews",
+  "php": 17.42,
+  "php_src": "alansari"
  }
 ]
